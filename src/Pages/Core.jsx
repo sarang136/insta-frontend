@@ -61,167 +61,149 @@ const Core = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 flex flex-col items-center py-12">
-      <div className="flex w-9/12 justify-between">
-        <h1 className="text-4xl font-extrabold text-gray-800 mb-12 tracking-tight drop-shadow-sm"
-        >
-          Discover New Profiles
-        </h1>
-
-       
-      </div>
-
-      {loading ? (
-        <div className="flex flex-col items-center justify-center mt-20">
-          <div className="w-14 h-14 border-4 border-purple-400 border-t-transparent rounded-full animate-spin mb-4"></div>
-          <p className="text-lg text-purple-600 font-medium animate-pulse">
-            Loading profiles...
-          </p>
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100">
+      <div className="container mx-auto px-4 py-8">
+        <div className="text-center mb-12">
+          <h1 className="text-5xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-4">
+            Discover New Profiles
+          </h1>
+          <p className="text-gray-600 text-lg">Connect with amazing developers around the world</p>
         </div>
-      ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 w-full max-w-6xl px-4">
-          {allData?.data?.map((profile) => (
-            <div
-              key={profile._id}
-              className="bg-white rounded-2xl shadow-md p-6 flex flex-col items-center transition hover:shadow-xl hover:scale-[1.02] duration-300"
-            >
-              {/* Profile image */}
+
+        {loading ? (
+          <div className="flex flex-col items-center justify-center py-20">
+            <div className="w-16 h-16 border-4 border-indigo-400 border-t-transparent rounded-full animate-spin mb-6"></div>
+            <p className="text-xl text-indigo-600 font-medium animate-pulse">
+              Loading profiles...
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 max-w-7xl mx-auto">
+            {allData?.data?.map((profile) => (
               <div
-                className="relative w-36 h-36 rounded-full overflow-hidden border-4 border-purple-100 shadow-md cursor-pointer group"
-                onClick={() =>
-                  navigate("/view-profile", { state: { profile } })
-                }
+                key={profile._id}
+                className="bg-white/80 backdrop-blur-sm rounded-3xl shadow-lg hover:shadow-2xl p-6 flex flex-col items-center transition-all duration-300 hover:scale-105 border border-white/20 group"
               >
-                <img
-                  src={profile.profileUrl}
-                  alt={`${profile.firstName} ${profile.secondName}`}
-                  className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-40 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
-                  <span className="text-white text-sm font-medium">
-                    View Profile
-                  </span>
+                <div
+                  className="relative w-32 h-32 rounded-full overflow-hidden border-4 border-indigo-100 shadow-lg cursor-pointer group-hover:border-indigo-300 transition-all duration-300"
+                  onClick={() =>
+                    navigate("/view-profile", { state: { profile } })
+                  }
+                >
+                  <img
+                    src={profile.profileUrl}
+                    alt={`${profile.firstName} ${profile.secondName}`}
+                    className="object-cover w-full h-full group-hover:scale-110 transition-transform duration-300"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-4">
+                    <span className="text-white text-sm font-semibold bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full">
+                      View Profile
+                    </span>
+                  </div>
+                </div>
+
+                <h2 className="text-xl font-bold text-gray-800 mt-6 text-center group-hover:text-indigo-600 transition-colors">
+                  {profile?.firstName} {profile?.secondName}
+                </h2>
+
+                <p className="text-gray-500 text-center text-sm mt-3 line-clamp-3 leading-relaxed">
+                  {profile?.about?.trim()
+                    ? profile.about
+                    : "No bio available."}
+                </p>
+
+                <div className="flex gap-3 mt-6 w-full justify-center">
+                  <button
+                    onClick={() => setModalData({ type: "interested", profile })}
+                    className="px-6 py-2 bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-full shadow-lg hover:from-green-600 hover:to-emerald-600 transition-all duration-200 text-sm font-semibold transform hover:scale-105"
+                  >
+                    Interested
+                  </button>
+                  <button
+                    onClick={() => setModalData({ type: "ignored", profile })}
+                    className="px-6 py-2 bg-gradient-to-r from-red-500 to-pink-500 text-white rounded-full shadow-lg hover:from-red-600 hover:to-pink-600 transition-all duration-200 text-sm font-semibold transform hover:scale-105"
+                  >
+                    Ignore
+                  </button>
                 </div>
               </div>
+            ))}
+          </div>
+        )}
 
-              {/* Profile Name */}
-              <h2 className="text-xl font-semibold text-gray-800 mt-4 text-center">
-                {profile?.firstName} {profile?.secondName}
-              </h2>
+        {modalData && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+            <div className="bg-white/95 backdrop-blur-sm rounded-3xl shadow-2xl w-full max-w-md p-8 relative border border-white/20">
+              <button
+                className="absolute top-4 right-4 text-gray-400 hover:text-gray-700 text-2xl font-bold transition-colors"
+                onClick={() => setModalData(null)}
+              >
+                &times;
+              </button>
 
-              {/* About */}
-              <p className="text-gray-500 text-center text-sm mt-2 line-clamp-2">
-                {profile?.about?.trim()
-                  ? profile.about
-                  : "No bio available."}
-              </p>
+              <div className="flex flex-col items-center">
+                <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-indigo-200 mb-6 shadow-lg">
+                  <img
+                    src={modalData.profile?.profileUrl}
+                    alt={modalData.profile?.firstName}
+                    className="object-cover w-full h-full"
+                  />
+                </div>
 
-              {/* Buttons */}
-              <div className="flex gap-3 mt-6 w-full justify-center">
-                <button
-                  onClick={() => setModalData({ type: "interested", profile })}
-                  className="px-5 py-2 bg-green-500 text-white rounded-full shadow hover:bg-green-600 transition text-sm font-medium"
-                >
-                  Interested
-                </button>
-                <button
-                  onClick={() => setModalData({ type: "ignored", profile })}
-                  className="px-5 py-2 bg-red-500 text-white rounded-full shadow hover:bg-red-600 transition text-sm font-medium"
-                >
-                  Ignore
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* Shared Modal */}
-      {modalData && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40 backdrop-blur-sm">
-          <div className="bg-white rounded-xl shadow-lg w-full max-w-md p-8 relative animate-scaleIn">
-            {/* Close */}
-            <button
-              className="absolute top-3 right-4 text-gray-400 hover:text-gray-700 text-2xl font-bold"
-              onClick={() => setModalData(null)}
-            >
-              &times;
-            </button>
-
-            <div className="flex flex-col items-center">
-              <div className="w-20 h-20 rounded-full overflow-hidden border-4 border-purple-200 mb-4 shadow-md">
-                <img
-                  src={modalData.profile?.profileUrl}
-                  alt={modalData.profile?.firstName}
-                  className="object-cover w-full h-full"
-                />
-              </div>
-
-              <h3 className="text-lg font-semibold text-gray-800 mb-2">
-                {modalData.type === "interested"
-                  ? "Mark as Interested?"
-                  : "Ignore this profile?"}
-              </h3>
-
-              <p className="text-gray-600 text-sm text-center mb-6">
-                {modalData.type === "interested" ? (
-                  <>
-                    Are you sure you want to show interest in{" "}
-                    <span className="font-semibold text-blue-600">
-                      {modalData.profile?.firstName}{" "}
-                      {modalData.profile?.secondName}
-                    </span>
-                    ’s profile?
-                  </>
-                ) : (
-                  <>
-                    Are you sure you want to ignore{" "}
-                    <span className="font-semibold text-red-600">
-                      {modalData.profile?.firstName}{" "}
-                      {modalData.profile?.secondName}
-                    </span>
-                    ’s profile?
-                  </>
-                )}
-              </p>
-
-              <div className="flex gap-3">
-                <button
-                  onClick={handleConfirm}
-                  className={`px-5 py-2 rounded-lg shadow text-sm font-medium text-white transition
-                  ${modalData.type === "interested"
-                      ? "bg-green-500 hover:bg-green-600"
-                      : "bg-red-500 hover:bg-red-600"
-                    }`}
-                >
+                <h3 className="text-xl font-bold text-gray-800 mb-3 text-center">
                   {modalData.type === "interested"
-                    ? "Yes, Interested"
-                    : "Yes, Ignore"}
-                </button>
-                <button
-                  onClick={() => setModalData(null)}
-                  className="px-5 py-2 bg-gray-200 text-gray-700 rounded-lg shadow hover:bg-gray-300 transition text-sm font-medium"
-                >
-                  Cancel
-                </button>
+                    ? "Mark as Interested?"
+                    : "Ignore this profile?"}
+                </h3>
+
+                <p className="text-gray-600 text-center mb-8 leading-relaxed">
+                  {modalData.type === "interested" ? (
+                    <>
+                      Are you sure you want to show interest in{" "}
+                      <span className="font-semibold text-indigo-600">
+                        {modalData.profile?.firstName}{" "}
+                        {modalData.profile?.secondName}
+                      </span>
+                      's profile?
+                    </>
+                  ) : (
+                    <>
+                      Are you sure you want to ignore{" "}
+                      <span className="font-semibold text-red-600">
+                        {modalData.profile?.firstName}{" "}
+                        {modalData.profile?.secondName}
+                      </span>
+                      's profile?
+                    </>
+                  )}
+                </p>
+
+                <div className="flex gap-4 w-full">
+                  <button
+                    onClick={handleConfirm}
+                    className={`flex-1 py-3 px-6 rounded-xl font-semibold text-white transition-all duration-200 transform hover:scale-105 ${
+                      modalData.type === "interested"
+                        ? "bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600"
+                        : "bg-gradient-to-r from-red-500 to-pink-500 hover:from-red-600 hover:to-pink-600"
+                    }`}
+                  >
+                    {modalData.type === "interested"
+                      ? "Yes, Interested"
+                      : "Yes, Ignore"}
+                  </button>
+                  <button
+                    onClick={() => setModalData(null)}
+                    className="flex-1 py-3 px-6 bg-gray-200 text-gray-700 rounded-xl font-semibold hover:bg-gray-300 transition-all duration-200 transform hover:scale-105"
+                  >
+                    Cancel
+                  </button>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {/* Animations */}
-      <style>
-        {`
-          @keyframes scaleIn {
-            0% { opacity: 0; transform: scale(0.9);}
-            100% { opacity: 1; transform: scale(1);}
-          }
-          .animate-scaleIn {
-            animation: scaleIn 0.3s ease-out forwards;
-          }
-        `}
-      </style>
+      </div>
     </div>
   );
 };

@@ -116,7 +116,6 @@ const MyFullProfile = () => {
 
     return (
         <div className="max-w-3xl mx-auto py-10 px-4 ">
-            {/* Profile Header */}
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-8 mb-8">
                 <img
                     className="h-36 w-36 sm:h-48 sm:w-48 rounded-full object-cover border-4 border-purple-300 shadow-lg"
@@ -134,7 +133,6 @@ const MyFullProfile = () => {
                             <div
                                 onClick={openConnectionsModal}
                             >
-                                {/* Make connections count clickable */}
                                 <span
                                     className="font-bold text-lg cursor-pointer text-blue-700 hover:underline"
                                     title="View Connections"
@@ -166,10 +164,8 @@ const MyFullProfile = () => {
                 </div>
             </div>
 
-            {/* Divider */}
             <div className="border-b border-gray-200 mb-6"></div>
 
-            {/* Posts Grid */}
             <div>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                     {postsLoading ? (
@@ -188,7 +184,6 @@ const MyFullProfile = () => {
                                     alt={post?.caption || "Post"}
                                     className="object-cover w-full h-full transition-transform duration-200 group-hover:scale-105"
                                 />
-                                {/* Delete button in left bottom corner */}
                                 <button
                                     className="absolute left-2 bottom-2 z-20 bg-black bg-opacity-60 rounded-full p-2 text-white hover:bg-red-600 hover:text-white transition-opacity opacity-80 hover:opacity-100"
                                     onClick={e => {
@@ -224,7 +219,6 @@ const MyFullProfile = () => {
                 </div>
             </div>
 
-            {/* Delete Confirmation Modal */}
             {deleteModalOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60 animate-fadeIn">
                     <div className="bg-white rounded-lg shadow-2xl max-w-sm w-full p-6 relative animate-scaleIn">
@@ -266,7 +260,6 @@ const MyFullProfile = () => {
                             </div>
                         </div>
                     </div>
-                    {/* Animations */}
                     <style>{`
                         @keyframes fadeIn {
                             from { opacity: 0; }
@@ -282,7 +275,6 @@ const MyFullProfile = () => {
                 </div>
             )}
 
-            {/* Modal for Connections */}
             {connectionsModalOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60">
                     <div className="bg-white rounded-lg shadow-2xl max-w-md w-full p-6 relative">
@@ -318,11 +310,9 @@ const MyFullProfile = () => {
                 </div>
             )}
 
-            {/* Modal for Post */}
             {modalOpen && selectedPost && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60">
                     <div className="bg-white rounded-lg shadow-2xl max-w-2xl w-full flex flex-col sm:flex-row relative">
-                        {/* Close Button */}
                         <button
                             className="absolute top-2 right-2 text-gray-600 hover:text-red-500 text-2xl font-bold z-10"
                             onClick={closeModal}
@@ -330,7 +320,6 @@ const MyFullProfile = () => {
                         >
                             &times;
                         </button>
-                        {/* Image */}
                         <div className="flex-1 flex items-center justify-center bg-black rounded-t-lg sm:rounded-l-lg sm:rounded-tr-none">
                             <img
                                 src={selectedPost.url}
@@ -338,7 +327,6 @@ const MyFullProfile = () => {
                                 className="object-contain max-h-[70vh] w-full rounded-t-lg sm:rounded-l-lg sm:rounded-tr-none"
                             />
                         </div>
-                        {/* Details */}
                         <div className="w-full sm:w-80 flex flex-col p-4 gap-4">
                             <div className="flex items-center gap-3">
                                 <img

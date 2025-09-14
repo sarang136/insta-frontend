@@ -38,142 +38,161 @@ const ViewProfile = () => {
     : [];
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center py-12 px-4">
-      <div className="bg-white shadow-xl rounded-2xl overflow-hidden max-w-5xl w-full grid grid-cols-1 md:grid-cols-3">
-        {/* Left: Profile image */}
-        <div className="flex flex-col items-center justify-center bg-gradient-to-b from-blue-600 to-indigo-700 p-8 text-white">
-          <img
-            src={profileUrl || fallbackImg}
-            alt="Profile"
-            className="w-40 h-40 rounded-full object-cover border-4 border-white shadow-md"
-            onError={(e) => {
-              e.target.onerror = null;
-              e.target.src = fallbackImg;
-            }}
-          />
-          <h1 className="mt-4 text-2xl font-bold">
-            {firstName} {secondName}
-          </h1>
-          <p className="text-indigo-200">{gender}</p>
-          {createdAt && (
-            <p className="mt-2 text-sm text-indigo-300">
-              Joined {new Date(createdAt).toLocaleDateString()}
-            </p>
-          )}
-        </div>
-
-        {/* Right: Profile details */}
-        <div className="md:col-span-2 p-8 space-y-6">
-          {/* About */}
-          <section>
-            <h2 className="text-lg font-semibold text-gray-800">About</h2>
-            <p className="text-gray-600 mt-2">{about}</p>
-          </section>
-
-          {/* Skills */}
-          <section>
-            <h2 className="text-lg font-semibold text-gray-800">Skills</h2>
-            <div className="flex flex-wrap gap-2 mt-2">
-              {skillsArr.length > 0 ? (
-                skillsArr.map((skill, i) => (
-                  <span
-                    key={i}
-                    className="px-3 py-1 bg-blue-100 text-blue-700 text-sm font-medium rounded-full"
-                  >
-                    {skill}
-                  </span>
-                ))
-              ) : (
-                <p className="text-gray-500">No skills listed.</p>
+    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-cyan-50 py-8 px-4">
+      <div className="max-w-6xl mx-auto">
+        <div className="bg-white/80 backdrop-blur-sm shadow-2xl rounded-3xl overflow-hidden border border-white/20">
+          <div className="grid grid-cols-1 lg:grid-cols-3">
+            <div className="lg:col-span-1 bg-gradient-to-br from-indigo-600 to-purple-700 p-8 text-white flex flex-col items-center justify-center">
+              <img
+                src={profileUrl || fallbackImg}
+                alt="Profile"
+                className="w-32 h-32 rounded-full object-cover border-4 border-white shadow-xl mb-6"
+                onError={(e) => {
+                  e.target.onerror = null;
+                  e.target.src = fallbackImg;
+                }}
+              />
+              <h1 className="text-3xl font-bold text-center mb-2">
+                {firstName} {secondName}
+              </h1>
+              <p className="text-indigo-200 text-lg mb-4">{gender}</p>
+              {createdAt && (
+                <p className="text-sm text-indigo-300 bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full">
+                  Joined {new Date(createdAt).toLocaleDateString()}
+                </p>
               )}
             </div>
-          </section>
 
-          {/* Education */}
-          <section>
-            <h2 className="text-lg font-semibold text-gray-800">Education</h2>
-            <p className="text-gray-600 mt-1">{education}</p>
-          </section>
+            <div className="lg:col-span-2 p-8 space-y-8">
+              <section>
+                <h2 className="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                  <span className="w-2 h-8 bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full mr-3"></span>
+                  About
+                </h2>
+                <p className="text-gray-600 leading-relaxed text-lg">{about}</p>
+              </section>
 
-          {/* Location */}
-          <section className="grid grid-cols-2 gap-4">
-            <div>
-              <h2 className="text-lg font-semibold text-gray-800">Hometown</h2>
-              <p className="text-gray-600 mt-1">{hometown}</p>
-            </div>
-            <div>
-              <h2 className="text-lg font-semibold text-gray-800">Lives In</h2>
-              <p className="text-gray-600 mt-1">{liveIn}</p>
-            </div>
-          </section>
+              <section>
+                <h2 className="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                  <span className="w-2 h-8 bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full mr-3"></span>
+                  Skills
+                </h2>
+                <div className="flex flex-wrap gap-3">
+                  {skillsArr.length > 0 ? (
+                    skillsArr.map((skill, i) => (
+                      <span
+                        key={i}
+                        className="px-4 py-2 bg-gradient-to-r from-indigo-500 to-purple-500 text-white text-sm font-semibold rounded-full shadow-md"
+                      >
+                        {skill}
+                      </span>
+                    ))
+                  ) : (
+                    <p className="text-gray-500 italic">No skills listed</p>
+                  )}
+                </div>
+              </section>
 
-          {/* Languages */}
-          <section>
-            <h2 className="text-lg font-semibold text-gray-800">
-              Languages Known
-            </h2>
-            <div className="flex flex-wrap gap-2 mt-2">
-              {languagesArr.length > 0 ? (
-                languagesArr.map((lang, i) => (
-                  <span
-                    key={i}
-                    className="px-3 py-1 bg-indigo-100 text-indigo-700 text-sm font-medium rounded-full"
-                  >
-                    {lang}
-                  </span>
-                ))
-              ) : (
-                <p className="text-gray-500">No languages listed.</p>
-              )}
-            </div>
-          </section>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <section>
+                  <h2 className="text-xl font-bold text-gray-800 mb-3 flex items-center">
+                    <span className="w-2 h-6 bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full mr-2"></span>
+                    Education
+                  </h2>
+                  <p className="text-gray-600">{education}</p>
+                </section>
 
-          {/* Work */}
-          <section>
-            <h2 className="text-lg font-semibold text-gray-800">
-              Currently Working In
-            </h2>
-            <p className="text-gray-600 mt-1">{workingIn}</p>
-          </section>
-
-          {/* Email */}
-          <section>
-            <h2 className="text-lg font-semibold text-gray-800">Email</h2>
-            <p className="text-gray-600 break-all mt-1">{emailId}</p>
-          </section>
-        </div>
-      </div>
-
-      {/* User Posts Grid */}
-      {Array.isArray(posts) && posts.length > 0 && (
-        <div className="bg-white shadow-lg rounded-2xl mt-10 max-w-5xl w-full px-6 py-8">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">Posts</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-            {posts.map((post, idx) => (
-              <div
-                key={post._id || idx}
-                className="bg-gray-50 rounded-xl shadow hover:shadow-md transition overflow-hidden flex flex-col items-center"
-              >
-                <img
-                  src={post.url}
-                  alt={`Post ${idx + 1}`}
-                  className="w-full h-56 object-cover"
-                  onError={e => {
-                    e.target.onerror = null;
-                    e.target.src =
-                      "https://via.placeholder.com/400x300?text=Image+Not+Found";
-                  }}
-                />
-                {post.caption && (
-                  <div className="p-3 w-full">
-                    <p className="text-gray-700 text-sm">{post.caption}</p>
-                  </div>
-                )}
+                <section>
+                  <h2 className="text-xl font-bold text-gray-800 mb-3 flex items-center">
+                    <span className="w-2 h-6 bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full mr-2"></span>
+                    Current Work
+                  </h2>
+                  <p className="text-gray-600">{workingIn}</p>
+                </section>
               </div>
-            ))}
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <section>
+                  <h2 className="text-xl font-bold text-gray-800 mb-3 flex items-center">
+                    <span className="w-2 h-6 bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full mr-2"></span>
+                    Hometown
+                  </h2>
+                  <p className="text-gray-600">{hometown}</p>
+                </section>
+
+                <section>
+                  <h2 className="text-xl font-bold text-gray-800 mb-3 flex items-center">
+                    <span className="w-2 h-6 bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full mr-2"></span>
+                    Lives In
+                  </h2>
+                  <p className="text-gray-600">{liveIn}</p>
+                </section>
+              </div>
+
+              <section>
+                <h2 className="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                  <span className="w-2 h-8 bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full mr-3"></span>
+                  Languages
+                </h2>
+                <div className="flex flex-wrap gap-3">
+                  {languagesArr.length > 0 ? (
+                    languagesArr.map((lang, i) => (
+                      <span
+                        key={i}
+                        className="px-4 py-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-sm font-semibold rounded-full shadow-md"
+                      >
+                        {lang}
+                      </span>
+                    ))
+                  ) : (
+                    <p className="text-gray-500 italic">No languages listed</p>
+                  )}
+                </div>
+              </section>
+
+              <section>
+                <h2 className="text-xl font-bold text-gray-800 mb-3 flex items-center">
+                  <span className="w-2 h-6 bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full mr-2"></span>
+                  Contact
+                </h2>
+                <p className="text-gray-600 break-all bg-gray-50 p-3 rounded-xl">{emailId}</p>
+              </section>
+            </div>
           </div>
         </div>
-      )}
+
+        {Array.isArray(posts) && posts.length > 0 && (
+          <div className="bg-white/80 backdrop-blur-sm shadow-2xl rounded-3xl mt-8 p-8 border border-white/20">
+            <h2 className="text-3xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-8 text-center">
+              Posts
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {posts.map((post, idx) => (
+                <div
+                  key={post._id || idx}
+                  className="bg-white/60 backdrop-blur-sm rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden group hover:scale-105"
+                >
+                  <img
+                    src={post.url}
+                    alt={`Post ${idx + 1}`}
+                    className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300"
+                    onError={e => {
+                      e.target.onerror = null;
+                      e.target.src =
+                        "https://via.placeholder.com/400x300?text=Image+Not+Found";
+                    }}
+                  />
+                  {post.caption && (
+                    <div className="p-4">
+                      <p className="text-gray-700 text-sm leading-relaxed">{post.caption}</p>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 };

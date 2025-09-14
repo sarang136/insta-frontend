@@ -78,38 +78,40 @@ const UpdateProfile = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 py-12 px-6">
-      <div className="bg-white shadow-2xl rounded-2xl p-8 w-full max-w-lg animate-fadeIn">
-        <h2 className="text-3xl font-bold text-center text-gray-800 mb-6">
-          Update Your Profile
-        </h2>
+    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-cyan-50 flex items-center justify-center p-4">
+      <div className="bg-white/80 backdrop-blur-sm shadow-2xl rounded-3xl p-8 w-full max-w-2xl border border-white/20">
+        <div className="text-center mb-8">
+          <h2 className="text-3xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-2">
+            Update Your Profile
+          </h2>
+          <p className="text-gray-600">Keep your information up to date</p>
+        </div>
 
         {loading ? (
           <div className="flex flex-col items-center py-12">
-            <div className="w-14 h-14 border-4 border-purple-400 border-t-transparent rounded-full animate-spin mb-4"></div>
-            <p className="text-gray-600 font-medium">Loading your profile...</p>
+            <div className="w-16 h-16 border-4 border-indigo-400 border-t-transparent rounded-full animate-spin mb-6"></div>
+            <p className="text-xl text-indigo-600 font-medium">Loading your profile...</p>
           </div>
         ) : (
-          <>
-            {/* Profile URL */}
-            <InputField
-              label="Profile Picture URL"
-              type="text"
-              value={profileUrl}
-              onChange={setProfileUrl}
-              placeholder="Enter profile image URL"
-            />
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <InputField
+                label="Profile Picture URL"
+                type="url"
+                value={profileUrl}
+                onChange={setProfileUrl}
+                placeholder="https://example.com/your-photo.jpg"
+              />
 
-            {/* Age */}
-            <InputField
-              label="Age"
-              type="number"
-              value={age}
-              onChange={setAge}
-              placeholder="Enter your age"
-            />
+              <InputField
+                label="Age"
+                type="number"
+                value={age}
+                onChange={setAge}
+                placeholder="Enter your age"
+              />
+            </div>
 
-            {/* Skills */}
             <InputField
               label="Skills"
               type="text"
@@ -119,7 +121,6 @@ const UpdateProfile = () => {
               helper="Separate skills with commas"
             />
 
-            {/* About */}
             <TextAreaField
               label="About"
               value={about}
@@ -127,34 +128,42 @@ const UpdateProfile = () => {
               placeholder="Write something about yourself..."
             />
 
-            {/* Live In */}
-            <InputField
-              label="Live In"
-              type="text"
-              value={liveIn}
-              onChange={setLiveIn}
-              placeholder="Enter your current city"
-            />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <InputField
+                label="Live In"
+                type="text"
+                value={liveIn}
+                onChange={setLiveIn}
+                placeholder="Enter your current city"
+              />
 
-            {/* Education */}
-            <InputField
-              label="Education"
-              type="text"
-              value={education}
-              onChange={setEducation}
-              placeholder="Enter your education details"
-            />
+              <InputField
+                label="Hometown"
+                type="text"
+                value={hometown}
+                onChange={setHometown}
+                placeholder="Enter your hometown"
+              />
+            </div>
 
-            {/* Hometown */}
-            <InputField
-              label="Hometown"
-              type="text"
-              value={hometown}
-              onChange={setHometown}
-              placeholder="Enter your hometown"
-            />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <InputField
+                label="Education"
+                type="text"
+                value={education}
+                onChange={setEducation}
+                placeholder="Enter your education details"
+              />
 
-            {/* Languages Known */}
+              <InputField
+                label="Working In"
+                type="text"
+                value={workingIn}
+                onChange={setWorkingIn}
+                placeholder="Enter your workplace/organization"
+              />
+            </div>
+
             <InputField
               label="Languages Known"
               type="text"
@@ -166,59 +175,40 @@ const UpdateProfile = () => {
               helper="Separate languages with commas"
             />
 
-            {/* Working In */}
-            <InputField
-              label="Working In"
-              type="text"
-              value={workingIn}
-              onChange={setWorkingIn}
-              placeholder="Enter your workplace/organization"
-            />
-
-            {/* Submit Button */}
             <button
               onClick={updateProfile}
               disabled={updating}
-              className={`w-full py-3 text-white font-semibold rounded-lg shadow-md transition 
-                ${
-                  updating
-                    ? "bg-purple-300 cursor-not-allowed"
-                    : "bg-purple-500 hover:bg-purple-600"
-                }`}
+              className={`w-full py-4 text-white font-semibold rounded-xl shadow-lg transition-all duration-200 transform hover:scale-105 ${
+                updating
+                  ? "bg-gray-400 cursor-not-allowed"
+                  : "bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700"
+              }`}
             >
-              {updating ? "Updating..." : "Update Profile"}
+              {updating ? (
+                <div className="flex items-center justify-center">
+                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
+                  Updating...
+                </div>
+              ) : (
+                "Update Profile"
+              )}
             </button>
 
-            {/* Success / Error Message */}
             {success && (
-              <div className="mt-4 text-center text-sm font-medium text-green-600 animate-fadeIn">
+              <div className="mt-4 p-4 bg-green-50 border border-green-200 rounded-xl text-center text-green-700 font-medium">
                 {success}
               </div>
             )}
-          </>
+          </div>
         )}
       </div>
-
-      {/* Animations */}
-      <style>
-        {`
-          @keyframes fadeIn {
-            0% { opacity: 0; transform: translateY(20px); }
-            100% { opacity: 1; transform: translateY(0); }
-          }
-          .animate-fadeIn {
-            animation: fadeIn 0.6s ease-out forwards;
-          }
-        `}
-      </style>
     </div>
   );
 };
 
-// 🔹 Reusable Input Component
 const InputField = ({ label, type, value, onChange, placeholder, helper }) => (
-  <div className="mb-4">
-    <label className="block text-sm font-semibold text-gray-700 mb-2">
+  <div>
+    <label className="block text-sm font-medium text-gray-700 mb-2">
       {label}
     </label>
     <input
@@ -226,23 +216,22 @@ const InputField = ({ label, type, value, onChange, placeholder, helper }) => (
       placeholder={placeholder}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="w-full px-4 py-2 border rounded-lg shadow-sm focus:ring-2 focus:ring-purple-400 outline-none"
+      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200"
     />
     {helper && <p className="text-xs text-gray-500 mt-1">{helper}</p>}
   </div>
 );
 
-// 🔹 Reusable Textarea Component
 const TextAreaField = ({ label, value, onChange, placeholder }) => (
-  <div className="mb-6">
-    <label className="block text-sm font-semibold text-gray-700 mb-2">
+  <div>
+    <label className="block text-sm font-medium text-gray-700 mb-2">
       {label}
     </label>
     <textarea
       placeholder={placeholder}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="w-full px-4 py-2 border rounded-lg shadow-sm focus:ring-2 focus:ring-purple-400 outline-none resize-none h-24"
+      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200 resize-none h-24"
     />
   </div>
 );

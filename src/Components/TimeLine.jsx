@@ -160,33 +160,49 @@ const TimeLine = () => {
     };
 
     return (
-        <div className="flex min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
-            {/* Left: Connections List */}
-            <aside className="hidden md:flex flex-col w-72 min-w-[220px] max-w-xs bg-white/80 border-r border-purple-100 shadow-lg py-8 px-4 sticky top-0 h-screen overflow-y-auto">
-                <h3 className="text-xl font-bold text-purple-700 mb-6 text-center">My Connections</h3>
+        <div className="flex min-h-screen bg-gradient-to-br from-indigo-50 via-white to-cyan-50">
+            <aside className="hidden md:flex flex-col w-80 min-w-[280px] max-w-sm bg-white/90 backdrop-blur-sm border-r border-indigo-100 shadow-xl py-8 px-6 sticky top-0 h-screen overflow-y-auto">
+                <div className="text-center mb-8">
+                    <h3 className="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-2">
+                        My Connections
+                    </h3>
+                    <p className="text-gray-600 text-sm">Your developer network</p>
+                </div>
+                
                 {loading ? (
-                    <div className="flex flex-col items-center py-8">
-                        <div className="w-10 h-10 border-4 border-purple-400 border-t-transparent rounded-full animate-spin mb-2"></div>
-                        <p className="text-gray-500 text-sm">Loading...</p>
+                    <div className="flex flex-col items-center py-12">
+                        <div className="w-12 h-12 border-4 border-indigo-400 border-t-transparent rounded-full animate-spin mb-4"></div>
+                        <p className="text-indigo-600 font-medium">Loading connections...</p>
                     </div>
                 ) : myConnections.length === 0 ? (
-                    <div className="text-gray-400 text-center text-base mt-8">No connections yet.</div>
+                    <div className="text-center py-12">
+                        <div className="text-4xl mb-4">👥</div>
+                        <h4 className="text-lg font-semibold text-gray-800 mb-2">No Connections Yet</h4>
+                        <p className="text-gray-500 text-sm">Start connecting with other developers!</p>
+                    </div>
                 ) : (
                     <ul className="flex flex-col gap-4">
                         {myConnections.map((res) => (
                             <li
                                 key={res._id}
-                                className="flex items-center gap-3 p-2 rounded-lg hover:bg-purple-50 transition cursor-pointer"
+                                className="flex items-center gap-4 p-4 rounded-2xl hover:bg-indigo-50 transition-all duration-200 cursor-pointer group border border-transparent hover:border-indigo-200 hover:shadow-md"
                                 onClick={() => navigate('/connections-profile', { state: { res } })}
                             >
-                                <img
-                                    className="h-10 w-10 rounded-full object-cover border-2 border-purple-200 shadow"
-                                    src={res.profileUrl || `https://ui-avatars.com/api/?name=${res.firstName || "U"}`}
-                                    alt={res.firstName}
-                                />
-                                <div>
-                                    <p className="font-semibold text-gray-800">{res.firstName} {res.secondName}</p>
-                                    <p className="text-xs text-gray-400">{res.about ? res.about.slice(0, 24) : "No bio"}</p>
+                                <div className="relative">
+                                    <img
+                                        className="h-12 w-12 rounded-full object-cover border-2 border-indigo-200 shadow-lg group-hover:border-indigo-400 transition-colors"
+                                        src={res.profileUrl || `https://ui-avatars.com/api/?name=${res.firstName || "U"}`}
+                                        alt={res.firstName}
+                                    />
+                                    <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-2 border-white rounded-full"></div>
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                    <p className="font-semibold text-gray-800 group-hover:text-indigo-600 transition-colors">
+                                        {res.firstName} {res.secondName}
+                                    </p>
+                                    <p className="text-xs text-gray-500 truncate">
+                                        {res.about ? res.about.slice(0, 30) + "..." : "No bio available"}
+                                    </p>
                                 </div>
                             </li>
                         ))}
@@ -194,19 +210,30 @@ const TimeLine = () => {
                 )}
             </aside>
 
-            {/* Right: Timeline */}
-            <main className="flex-1 flex flex-col items-center py-10 px-2 bg-[#fafafa]">
-                <div className="w-full max-w-xl">
-                    {/* <h2 className="text-3xl font-bold text-center text-blue-700 mb-8">Latest Posts Of Your Connections</h2> */}
+            <main className="flex-1 flex flex-col items-center py-10 px-4 bg-gradient-to-br from-indigo-50/30 via-white to-cyan-50/30">
+                <div className="w-full max-w-2xl">
+                    <div className="text-center mb-12">
+                        <h2 className="text-4xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-4">
+                            Timeline
+                        </h2>
+                        <p className="text-gray-600 text-lg">Latest posts from your connections</p>
+                    </div>
+                    
                     {!getData ? (
-                        <div className="flex flex-col items-center justify-center mt-20">
-                            <div className="w-14 h-14 border-4 border-purple-400 border-t-transparent rounded-full animate-spin mb-4"></div>
-                            <p className="text-lg text-purple-600 font-medium animate-pulse">
+                        <div className="flex flex-col items-center justify-center py-20">
+                            <div className="w-16 h-16 border-4 border-indigo-400 border-t-transparent rounded-full animate-spin mb-6"></div>
+                            <p className="text-xl text-indigo-600 font-medium animate-pulse">
                                 Loading timeline...
                             </p>
                         </div>
                     ) : getData.length === 0 || getData.filter(user => user.posts && user.posts.length > 0).length === 0 ? (
-                        <div className="text-center text-gray-500 text-lg mt-12">No posts from your connections yet.</div>
+                        <div className="text-center py-20">
+                            <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-12 border border-white/20 shadow-xl">
+                                <div className="text-6xl mb-4">📱</div>
+                                <h3 className="text-2xl font-bold text-gray-800 mb-2">No Posts Yet</h3>
+                                <p className="text-gray-600">No posts from your connections yet. Start connecting to see their updates!</p>
+                            </div>
+                        </div>
                     ) : (
                         <div className="flex flex-col gap-8">
                             {getData
@@ -214,37 +241,36 @@ const TimeLine = () => {
                                 .map((res, index) => (
                                     <div
                                         key={index}
-                                        className="bg-white rounded-2xl w-[900px] shadow-md border border-gray-200 max-w-xl mx-auto mb-8 animate-fadeInUp"
+                                        className="bg-white/90 backdrop-blur-sm rounded-3xl shadow-xl border border-white/20 overflow-hidden hover:shadow-2xl transition-all duration-300"
                                     >
                                         {res.posts.map((post, i) => (
-                                            <div key={i} className="flex flex-col ">
-                                                {/* Header */}
-                                                <div className="flex items-center px-4 py-3">
+                                            <div key={i} className="flex flex-col">
+                                                <div className="flex items-center px-6 py-4 bg-gradient-to-r from-indigo-50 to-purple-50">
                                                     <img
-                                                        className="h-10 w-10 rounded-full object-cover border border-gray-300"
+                                                        className="h-12 w-12 rounded-full object-cover border-2 border-indigo-200 shadow-lg"
                                                         src={res?.profileUrl || `https://ui-avatars.com/api/?name=${res?.firstName || "U"}`}
                                                         alt="profile"
                                                     />
-                                                    <div className="ml-3 flex flex-col">
-                                                        <span className="font-semibold text-gray-900 text-sm"   
-                                                        onClick={() => navigate('/connections-profile', { state: { res } })}
-                                                        >{res.firstName} {res.lastName}</span>
-                                                        <span className="text-xs text-gray-400">{new Date(post.postedAt || res.createdAt).toLocaleString()}</span>
+                                                    <div className="ml-4 flex flex-col">
+                                                        <span 
+                                                            className="font-bold text-gray-900 text-base cursor-pointer hover:text-indigo-600 transition-colors"   
+                                                            onClick={() => navigate('/connections-profile', { state: { res } })}
+                                                        >
+                                                            {res.firstName} {res.lastName}
+                                                        </span>
+                                                        <span className="text-sm text-gray-500">{new Date(post.postedAt || res.createdAt).toLocaleString()}</span>
                                                     </div>
                                                 </div>
-                                                {/* Post Image */}
                                                 {post.url && (
-                                                    <div className="w-full bg-black flex items-center justify-center">
+                                                    <div className="w-full bg-gray-100 flex items-center justify-center">
                                                         <img
                                                             src={post.url}
                                                             alt="user post"
-                                                            className="w-full max-h-[420px] object-cover"
+                                                            className="w-full max-h-[500px] object-cover"
                                                         />
                                                     </div>
                                                 )}
-                                                {/* Post Actions */}
-                                                <div className="flex items-center px-4 py-2 gap-4">
-                                                    {/* Like Button and Count */}
+                                                <div className="flex items-center px-6 py-4 gap-6 bg-white/50">
                                                     <button
                                                         onClick={() => handleLike(post._id, res._id)}
                                                         className="focus:outline-none"
@@ -275,7 +301,6 @@ const TimeLine = () => {
                                                         {post.likes && post.likes.length > 0 ? `${post.likes.length} like${post.likes.length > 1 ? "s" : ""}` : "0 likes"}
                                                     </span>
                                                     <p className='text-red-600 text-xs mt-1'>{errors}</p>
-                                                    {/* Comment Icon and Count */}
                                                     <span
                                                         className="flex items-center text-sm text-gray-700 font-medium select-none cursor-pointer hover:underline"
                                                         onClick={() => handleOpenCommentsModal(post, res)}
@@ -296,17 +321,15 @@ const TimeLine = () => {
                                                             : "0 comments"}
                                                     </span>
                                                 </div>
-                                                {/* Caption */}
                                                 {post.caption && (
-                                                    <div className="px-4 pb-2">
-                                                        <span className="font-semibold text-gray-900 text-sm">{res.firstName} </span>
-                                                        <span className="text-gray-800 text-sm break-words">{post.caption}</span>
+                                                    <div className="px-6 py-4 bg-white/30">
+                                                        <span className="font-bold text-gray-900 text-base">{res.firstName} </span>
+                                                        <span className="text-gray-800 text-base break-words leading-relaxed">{post.caption}</span>
                                                     </div>
                                                 )}
-                                                {/* Comments Section */}
-                                                <div className="px-4 pb-4">
+                                                <div className="px-6 pb-6 bg-white/20">
                                                     <form
-                                                        className="flex items-center gap-2 mt-2"
+                                                        className="flex items-center gap-3 mt-4"
                                                         onSubmit={e => {
                                                             e.preventDefault();
                                                             handleComment(post._id, res._id);
@@ -316,11 +339,11 @@ const TimeLine = () => {
                                                             value={comments}
                                                             onChange={(e) => setComments(e.target.value)}
                                                             placeholder="Add a comment..."
-                                                            className="flex-1 border border-gray-200 rounded-full px-4 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-purple-200 bg-gray-50 text-black italic"
+                                                            className="flex-1 border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent bg-white/80 backdrop-blur-sm text-gray-800 placeholder-gray-500"
                                                         />
                                                         <button
                                                             type="submit"
-                                                            className="text-purple-600 font-semibold px-3 py-1 rounded-full hover:bg-purple-50 transition"
+                                                            className="px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold rounded-xl hover:from-indigo-700 hover:to-purple-700 transition-all duration-200 transform hover:scale-105"
                                                         >
                                                             Post
                                                         </button>
@@ -334,53 +357,45 @@ const TimeLine = () => {
                         </div>
                     )}
                 </div>
-                {/* Comments Modal */}
                 {openCommentsModal && (
-                    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40">
-                        <div className="bg-white rounded-xl shadow-lg max-w-md w-full p-6 relative">
+                    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+                        <div className="bg-white/95 backdrop-blur-sm rounded-3xl shadow-2xl max-w-md w-full relative border border-white/20">
                             <button
-                                className="absolute top-2 right-2 text-gray-400 hover:text-gray-700 text-2xl font-bold"
+                                className="absolute top-4 right-4 text-gray-400 hover:text-gray-700 text-2xl font-bold transition-colors"
                                 onClick={handleCloseCommentsModal}
                                 aria-label="Close"
                             >
                                 &times;
                             </button>
-                            <h3 className="text-lg font-bold text-purple-700 mb-4"
                             
-                            >Comments</h3>
-                            {modalComments.length === 0 ? (
-                                <div className="text-gray-500 text-center py-8">No comments yet.</div>
-                            ) : (
-                                <ul className="max-h-72 overflow-y-auto flex flex-col gap-4">
-                                    {modalComments.map((comment, idx) => (
-                                        <li key={idx} className="flex items-start gap-3 border-b border-gray-100 pb-2">
-                                            {/* <img
-                                                className="h-8 w-8 rounded-full object-cover border border-purple-200"
-                                                src={
-                                                    (selector.profileUrl )
-                                                }
-                                                alt="user"
-                                            /> */}
-                                            <div className='flex items-center justify-center'>
-                                                <span className="font-semibold text-gray-800 text-sm">
-                                                </span>
-                                                {/* <span className="text-xs text-gray-400 ml-2">
-                                                    {comment?.createdAt
-                                                        ? new Date(comment.createdAt).toLocaleString()
-                                                        : ""}
-                                                </span> */}
-                                                <div className="text-gray-700 text-sm mt-1 break-words ">
+                            <div className="p-6 border-b border-gray-200">
+                                <h3 className="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+                                    Comments
+                                </h3>
+                            </div>
+                            
+                            <div className="p-6">
+                                {modalComments.length === 0 ? (
+                                    <div className="text-center py-12">
+                                        <div className="text-4xl mb-4">💬</div>
+                                        <h4 className="text-lg font-semibold text-gray-800 mb-2">No Comments Yet</h4>
+                                        <p className="text-gray-500">Be the first to comment!</p>
+                                    </div>
+                                ) : (
+                                    <ul className="max-h-80 overflow-y-auto space-y-4">
+                                        {modalComments.map((comment, idx) => (
+                                            <li key={idx} className="p-4 bg-gray-50 rounded-xl border border-gray-200">
+                                                <div className="text-gray-800 text-sm leading-relaxed break-words">
                                                     {comment}
                                                 </div>
-                                            </div>
-                                        </li>
-                                    ))}
-                                </ul>
-                            )}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
+                            </div>
                         </div>
                     </div>
                 )}
-                {/* Animations */}
                 <style>
                     {`
                 @keyframes fadeInUp {

@@ -4,12 +4,7 @@ import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { getUser } from '../redux/userSlice';
 
-const fadeIn = "transition-all duration-700 ease-in-out opacity-100 translate-y-0";
-const fadeOut = "transition-all duration-700 ease-in-out opacity-0 -translate-y-10 pointer-events-none";
-
 const Login = () => {
-
-
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [register, setRegister] = useState(false);
@@ -95,267 +90,297 @@ const Login = () => {
   }
 
   return (
-    <div className="min-h-screen flex flex-col justify-center items-center  duration-700 ">
-      <div className="mb-8">
-        {login && (
-          <div className={`cursor-pointer text-blue-600 hover:underline text-lg font-medium mt-20 ${login ? fadeIn : fadeOut}`}>
-            <p onClick={() => { setRegister(true); setLogin(false); setLoginSuccess(false); }}>
-              Don't have an account? <span className="font-bold text-purple-600">Sign Up</span>
-            </p>
+    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-cyan-50 flex items-center justify-center p-4">
+      <div className="w-full max-w-md">
+        <div className="bg-white/80 backdrop-blur-sm rounded-3xl shadow-2xl p-8 border border-white/20">
+          <div className="text-center mb-8">
+            <h1 className="text-4xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-2">
+              FellowDevs
+            </h1>
+            <p className="text-gray-600">Connect with fellow developers</p>
           </div>
-        )}
-        {register && (
-          <div className={`cursor-pointer text-purple-600 hover:underline text-lg font-medium mt-20 ${register ? fadeIn : fadeOut}`}>
-            <p onClick={() => { setLogin(true); setRegister(false); setRegisterSuccess(false); }}>
-              Already have an account? <span className="font-bold text-blue-600">Login</span>
-            </p>
-          </div>
-        )}
-      </div>
-      <p className='text-red-600'>{error}</p>
 
-      <div className="relative w-full  max-w-2xl"> {/* Increased width for registration form */}
-        {/* Login Form */}
-        <div className={`absolute top-0 left-0 w-full  ${login ? fadeIn : fadeOut} bg-white rounded-xl shadow-2xl p-10 flex flex-col gap-8`}>
-          <h2 className="text-3xl font-bold text-center text-blue-700 mb-4 animate-fadeInDown">Login</h2>
-          <div className="flex flex-col gap-4 animate-fadeIn">
-            <label className="text-gray-700 font-semibold">Email</label>
-            <input
-              className="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all"
-              placeholder="Email"
-              value={emailId}
-              onChange={(e) => setEmailId(e.target.value)}
-              autoComplete="username"
-            />
-          </div>
-          <div className="flex flex-col gap-4 animate-fadeIn">
-            <label className="text-gray-700 font-semibold">Password</label>
-            <input
-              className="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all"
-              placeholder="Password"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              autoComplete="current-password"
-            />
-          </div>
-          <button
-            onClick={handleLogin}
-            disabled={loginLoading}
-            className={`mt-4 py-2 px-6 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-lg shadow-lg font-semibold animate-bounce transition-transform duration-300
-              ${loginLoading ? 'opacity-70 cursor-not-allowed' : 'hover:scale-105 hover:from-blue-600 hover:to-purple-600'}
-            `}
-          >
-            {loginLoading
-              ? "Logging in..."
-              : loginSuccess
-                ? "Login Successful!"
-                : "Login"
-            }
-          </button>
+          {error && (
+            <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
+              {error}
+            </div>
+          )}
+
+          {login ? (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h2 className="text-2xl font-bold text-gray-800 mb-2">Welcome Back</h2>
+                <p className="text-gray-600">Sign in to your account</p>
+              </div>
+
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                  <input
+                    type="email"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200"
+                    placeholder="Enter your email"
+                    value={emailId}
+                    onChange={(e) => setEmailId(e.target.value)}
+                    autoComplete="username"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                  <input
+                    type="password"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200"
+                    placeholder="Enter your password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    autoComplete="current-password"
+                  />
+                </div>
+              </div>
+
+              <button
+                onClick={handleLogin}
+                disabled={loginLoading}
+                className={`w-full py-3 px-4 rounded-xl font-semibold text-white transition-all duration-200 ${
+                  loginLoading
+                    ? 'bg-gray-400 cursor-not-allowed'
+                    : 'bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 transform hover:scale-[1.02] shadow-lg'
+                }`}
+              >
+                {loginLoading ? (
+                  <div className="flex items-center justify-center">
+                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
+                    Signing in...
+                  </div>
+                ) : loginSuccess ? (
+                  'Login Successful!'
+                ) : (
+                  'Sign In'
+                )}
+              </button>
+
+              <div className="text-center">
+                <p className="text-gray-600">
+                  Don't have an account?{' '}
+                  <button
+                    onClick={() => { setRegister(true); setLogin(false); setLoginSuccess(false); }}
+                    className="text-indigo-600 hover:text-indigo-700 font-semibold transition-colors"
+                  >
+                    Sign up
+                  </button>
+                </p>
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h2 className="text-2xl font-bold text-gray-800 mb-2">Create Account</h2>
+                <p className="text-gray-600">Join the developer community</p>
+              </div>
+
+              <div className="space-y-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                    <input
+                      type="text"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200"
+                      placeholder="First name"
+                      value={firstName}
+                      onChange={(e) => setFirstName(e.target.value)}
+                      autoComplete="given-name"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                    <input
+                      type="text"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200"
+                      placeholder="Last name"
+                      value={lastName}
+                      onChange={(e) => setLastName(e.target.value)}
+                      autoComplete="family-name"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Gender</label>
+                    <input
+                      type="text"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200"
+                      placeholder="Gender"
+                      value={gender}
+                      onChange={(e) => setGender(e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Age</label>
+                    <input
+                      type="number"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200"
+                      placeholder="Age"
+                      value={age}
+                      min="0"
+                      onChange={(e) => setAge(e.target.value)}
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                  <input
+                    type="email"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200"
+                    placeholder="Enter your email"
+                    value={emailId}
+                    onChange={(e) => setEmailId(e.target.value)}
+                    autoComplete="email"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                  <input
+                    type="password"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200"
+                    placeholder="Create a password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    autoComplete="new-password"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">About</label>
+                  <textarea
+                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200 resize-none"
+                    placeholder="Tell us about yourself..."
+                    rows="3"
+                    value={about}
+                    onChange={(e) => setAbout(e.target.value)}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Skills</label>
+                  <input
+                    type="text"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200"
+                    placeholder="e.g. JavaScript, React, Node.js"
+                    value={skills}
+                    onChange={(e) => setSkills(e.target.value)}
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Hometown</label>
+                    <input
+                      type="text"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200"
+                      placeholder="Your hometown"
+                      value={hometown}
+                      onChange={(e) => setHometown(e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Lives In</label>
+                    <input
+                      type="text"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200"
+                      placeholder="Current city"
+                      value={liveIn}
+                      onChange={(e) => setLivesIn(e.target.value)}
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Profile URL</label>
+                  <input
+                    type="url"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200"
+                    placeholder="https://example.com/your-photo.jpg"
+                    value={profileUrl}
+                    onChange={(e) => setProfileUrl(e.target.value)}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Languages</label>
+                  <input
+                    type="text"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200"
+                    placeholder="e.g. English, Spanish, French"
+                    value={languagesKnown}
+                    onChange={(e) => setLanguagesKnown(e.target.value)}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Current Work</label>
+                  <input
+                    type="text"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200"
+                    placeholder="Where do you work?"
+                    value={workingIn}
+                    onChange={(e) => setWorkingIn(e.target.value)}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Education</label>
+                  <input
+                    type="text"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200"
+                    placeholder="Your education background"
+                    value={education}
+                    onChange={(e) => setEducation(e.target.value)}
+                  />
+                </div>
+              </div>
+
+              <button
+                onClick={handleRegister}
+                disabled={registerLoading}
+                className={`w-full py-3 px-4 rounded-xl font-semibold text-white transition-all duration-200 ${
+                  registerLoading
+                    ? 'bg-gray-400 cursor-not-allowed'
+                    : 'bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 transform hover:scale-[1.02] shadow-lg'
+                }`}
+              >
+                {registerLoading ? (
+                  <div className="flex items-center justify-center">
+                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
+                    Creating account...
+                  </div>
+                ) : registerSuccess ? (
+                  'Account Created!'
+                ) : (
+                  'Create Account'
+                )}
+              </button>
+
+              <div className="text-center">
+                <p className="text-gray-600">
+                  Already have an account?{' '}
+                  <button
+                    onClick={() => { setLogin(true); setRegister(false); setRegisterSuccess(false); }}
+                    className="text-purple-600 hover:text-purple-700 font-semibold transition-colors"
+                  >
+                    Sign in
+                  </button>
+                </p>
+              </div>
+            </div>
+          )}
         </div>
-
-
-
-
-
-
-        {/* Register Form */}
-        <div className={`absolute top-0 left-0 w-full ${register ? fadeIn : fadeOut} bg-white rounded-xl shadow-2xl p-10 flex flex-col gap-6`}>
-          <h2 className="text-3xl font-bold text-center text-purple-700 mb-4 animate-fadeInDown">Register</h2>
-          {/* Horizontal row for First Name and Second Name */}
-          <div className="flex flex-row gap-6 animate-fadeIn">
-            <div className="flex flex-col gap-3 w-1/2">
-              <label className="text-gray-700 font-semibold">First Name</label>
-              <input
-                className="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400 transition-all"
-                placeholder="First Name"
-                value={firstName}
-                onChange={(e) => setFirstName(e.target.value)}
-                autoComplete="given-name"
-              />
-            </div>
-            <div className="flex flex-col gap-3 w-1/2">
-              <label className="text-gray-700 font-semibold">Second Name</label>
-              <input
-                className="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400 transition-all"
-                placeholder="Second Name"
-                value={lastName}
-                onChange={(e) => setLastName(e.target.value)}
-                autoComplete="family-name"
-              />
-            </div>
-          </div>
-          {/* Horizontal row for Gender and Age */}
-          <div className="flex flex-row gap-6 animate-fadeIn">
-            <div className="flex flex-col gap-3 w-1/2">
-              <label className="text-gray-700 font-semibold">Gender</label>
-              <input
-                className="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400 transition-all"
-                placeholder="Gender"
-                value={gender}
-                onChange={(e) => setGender(e.target.value)}
-              />
-            </div>
-            <div className="flex flex-col gap-3 w-1/2">
-              <label className="text-gray-700 font-semibold">Age</label>
-              <input
-                className="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400 transition-all"
-                placeholder="Age"
-                value={age}
-                type="number"
-                min="0"
-                onChange={(e) => setAge(e.target.value)}
-              />
-            </div>
-          </div>
-          {/* Horizontal row for Phone and Email */}
-          <div className="flex flex-row gap-6 animate-fadeIn">
-            <div className="flex flex-col gap-3 w-1/2">
-
-            </div>
-            <div className="flex flex-col gap-3 w-1/2">
-              <label className="text-gray-700 font-semibold">Email Id</label>
-              <input
-                className="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400 transition-all"
-                placeholder="Email Id"
-                value={emailId}
-                type="text"
-                onChange={(e) => setEmailId(e.target.value)}
-              />
-            </div>
-          </div>
-          {/* Password field (full width) */}
-          <div className="flex flex-col gap-3 animate-fadeIn">
-            <label className="text-gray-700 font-semibold">Password</label>
-            <input
-              className="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400 transition-all"
-              placeholder="Password"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-
-
-            <label className="text-gray-700 font-semibold">About</label>
-            <input
-              className="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400 transition-all"
-              placeholder="Something About You?"
-              type="about"
-              value={about}
-              onChange={(e) => setAbout(e.target.value)}
-            />
-
-
-            <label className="text-gray-700 font-semibold">Skills</label>
-            <input
-              className="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400 transition-all"
-              placeholder="My skills are ...!"
-              type="skills"
-              value={skills}
-              onChange={(e) => setSkills(e.target.value)}
-              autoComplete="new-password"
-            />
-
-            <label className="text-gray-700 font-semibold">Hometown</label>
-            <input
-              className="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400 transition-all"
-              placeholder="My hometown is ... !"
-              type="hometown"
-              value={hometown}
-              onChange={(e) => setHometown(e.target.value)}
-            />
-
-            <label className="text-gray-700 font-semibold">Lives In</label>
-            <input
-              className="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400 transition-all"
-              placeholder="I Live In ...!"
-              type="livesIn"
-              value={liveIn}
-              onChange={(e) => setLivesIn(e.target.value)}
-            />
-            <label className="text-gray-700 font-semibold">Profile Url</label>
-            <input
-              className="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400 transition-all"
-              placeholder="Profile URL"
-              type="profileUrl"
-              value={profileUrl}
-              onChange={(e) => setProfileUrl(e.target.value)}
-            />
-
-            <label className="text-gray-700 font-semibold">Languages Known ?</label>
-            <input
-              className="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400 transition-all"
-              placeholder=""
-              type="languagesKnown"
-              value={languagesKnown}
-              onChange={(e) => setLanguagesKnown(e.target.value)}
-            />
-
-            <label className="text-gray-700 font-semibold"> I am currently working in ?</label>
-            <input
-              className="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400 transition-all"
-              placeholder=""
-              type="workingIn"
-              value={workingIn}
-              onChange={(e) => setWorkingIn(e.target.value)}
-            />
-
-            <label className="text-gray-700 font-semibold"> Education ? </label>
-            <input
-              className="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400 transition-all"
-              placeholder=""
-              type="education"
-              value={education}
-              onChange={(e) => setEducation(e.target.value)}
-            />
-
-          </div>
-          <button
-            onClick={handleRegister}
-            disabled={registerLoading}
-            className={`mt-4 py-2 px-6 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg shadow-lg font-semibold animate-bounce transition-transform duration-300
-              ${registerLoading ? 'opacity-70 cursor-not-allowed' : 'hover:scale-105 hover:from-purple-600 hover:to-pink-600'}
-            `}
-          >
-            {registerLoading
-              ? "Registering..."
-              : registerSuccess
-                ? "Registration Successful!"
-                : "Register"
-            }
-          </button>
-        </div>
-        {/* Spacer for height */}
-        <div className="invisible h-[700px]"></div>
       </div>
-
-      {/* Animations keyframes (Tailwind CSS custom classes or add to your CSS) */}
-      <style>
-        {`
-          .animate-fadeInDown {
-            animation: fadeInDown 0.7s;
-          }
-          @keyframes fadeInDown {
-            0% { opacity: 0; transform: translateY(-30px);}
-            100% { opacity: 1; transform: translateY(0);}
-          }
-          .animate-fadeIn {
-            animation: fadeIn 0.7s;
-          }
-          @keyframes fadeIn {
-            0% { opacity: 0;}
-            100% { opacity: 1;}
-          }
-        `}
-      </style>
     </div>
   )
 }
 
 export default Login
-
-
-
-
-

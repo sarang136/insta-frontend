@@ -26,7 +26,6 @@ const ConnectionsProfile = () => {
 
   return (
     <div className="min-h-screen bg-gray-900 py-10 px-4 flex flex-col items-center text-white">
-      {/* Profile Card */}
       <div className="max-w-2xl w-full bg-gray-800 rounded-3xl shadow-lg p-10 flex flex-col items-center border border-purple-500">
         <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-purple-400 shadow-lg mb-6">
           <img
@@ -104,10 +103,8 @@ const ConnectionsProfile = () => {
         </button>
       </div>
 
-      {/* Divider */}
       <div className="border-b border-gray-700 my-6 w-full max-w-2xl"></div>
 
-      {/* Posts Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-2xl w-full">
         {res?.posts && res.posts.length > 0 ? (
           res.posts.map((post, idx) => (
@@ -145,11 +142,9 @@ const ConnectionsProfile = () => {
         )}
       </div>
 
-      {/* Post Modal */}
       {modalOpen && selectedPost && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60">
           <div className="bg-white text-gray-800 rounded-lg shadow-2xl max-w-2xl w-full flex flex-col sm:flex-row relative">
-            {/* Close Button */}
             <button
               className="absolute top-2 right-2 text-gray-600 hover:text-red-500 text-2xl font-bold z-10"
               onClick={closeModal}
@@ -157,7 +152,6 @@ const ConnectionsProfile = () => {
             >
               &times;
             </button>
-            {/* Image */}
             <div className="flex-1 flex items-center justify-center bg-black rounded-t-lg sm:rounded-l-lg sm:rounded-tr-none">
               <img
                 src={selectedPost.url}
@@ -165,7 +159,6 @@ const ConnectionsProfile = () => {
                 className="object-contain max-h-[70vh] w-full rounded-t-lg sm:rounded-l-lg sm:rounded-tr-none"
               />
             </div>
-            {/* Details */}
             <div className="w-full sm:w-80 flex flex-col p-4 gap-4">
               <div className="flex items-center gap-3">
                 <img
