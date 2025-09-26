@@ -22,12 +22,13 @@ const Login = () => {
   const [error, setError] = useState("");
   const [liveIn, setLivesIn] = useState("");
   const [hometown, setHometown] = useState("");
-  const [profileUrl, setProfileUrl] = useState("");
+  const [profileImage, setProfileImage] = useState(null); // changed from profileImage
   const [skills, setSkills] = useState("");
   const [about, setAbout] = useState("");
   const [languagesKnown, setLanguagesKnown] = useState("");
   const [workingIn, setWorkingIn] = useState("");
   const [education, setEducation] = useState("");
+  const [profileImagePreview, setProfileImagePreview] = useState(null);
 
   const handleLogin = async () => {
     setLoginLoading(true);
@@ -44,12 +45,10 @@ const Login = () => {
       const tokenInStorage = localStorage.setItem('token', getLogged.data.token)
       console.log(getLogged.data.data)
       dispatch(getUser(getLogged.data.data))
-
-
     } catch (error) {
       setLoginSuccess(false);
       console.log(error)
-      setError(error.response.data)
+      setError(error.response?.data || "Login failed")
     } finally {
       setLoginLoading(false);
     }
@@ -59,26 +58,39 @@ const Login = () => {
     setRegisterLoading(true);
     setRegisterSuccess(false);
     try {
-      const getRegistered = await axios.post("https://insta-backend-k0i9.onrender.com/signup", {
-        firstName,
-        lastName,
-        gender,
-        age,
-        emailId,
-        password,
-        skills,
-        liveIn,
-        hometown,
-        profileUrl,
-        about,
-        workingIn,
-        education,
-        languagesKnown
-      })
+      const formData = new FormData();
+      formData.append('firstName', firstName);
+      formData.append('lastName', lastName);
+      formData.append('gender', gender);
+      formData.append('age', age);
+      formData.append('emailId', emailId);
+      formData.append('password', password);
+      formData.append('skills', skills);
+      formData.append('liveIn', liveIn);
+      formData.append('hometown', hometown);
+      formData.append('about', about);
+      formData.append('workingIn', workingIn);
+      formData.append('education', education);
+      formData.append('languagesKnown', languagesKnown);
+      if (profileImage) {
+        formData.append('profileImage', profileImage);
+      }
+
+      const getRegistered = await axios.post(
+        "https://insta-backend-k0i9.onrender.com/signup",
+        formData,
+        {
+          headers: {
+            'Content-Type': 'multipart/form-data'
+          }
+        }
+      );
       if (getRegistered) {
         setRegisterSuccess(true);
         setRegister(false);
         setLogin(true);
+        setProfileImage(null);
+        setProfileImagePreview(null);
       }
       console.log(getRegistered);
     } catch (error) {
@@ -88,6 +100,20 @@ const Login = () => {
       setRegisterLoading(false);
     }
   }
+
+  const handleProfileImageChange = (e) => {
+    const file = e.target.files[0];
+    setProfileImage(file);
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setProfileImagePreview(reader.result);
+      };
+      reader.readAsDataURL(file);
+    } else {
+      setProfileImagePreview(null);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-cyan-50 flex items-center justify-center p-4">
@@ -299,14 +325,22 @@ const Login = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Profile URL</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Profile Image</label>
                   <input
-                    type="url"
+                    type="file"
+                    accept="image/*"
                     className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200"
-                    placeholder="https://example.com/your-photo.jpg"
-                    value={profileUrl}
-                    onChange={(e) => setProfileUrl(e.target.value)}
+                    onChange={handleProfileImageChange}
                   />
+                  {profileImagePreview && (
+                    <div className="mt-2 flex justify-center">
+                      <img
+                        src={profileImagePreview}
+                        alt="Profile Preview"
+                        className="h-20 w-20 object-cover rounded-full border border-gray-300"
+                      />
+                    </div>
+                  )}
                 </div>
 
                 <div>

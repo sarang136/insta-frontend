@@ -22,7 +22,7 @@ const ViewProfile = () => {
     liveIn = "Not specified",
     languagesKnown = [],
     workingIn = "Not specified",
-    profileUrl,
+    profileImage,
     posts = [],
   } = profile;
 
@@ -44,7 +44,7 @@ const ViewProfile = () => {
           <div className="grid grid-cols-1 lg:grid-cols-3">
             <div className="lg:col-span-1 bg-gradient-to-br from-indigo-600 to-purple-700 p-8 text-white flex flex-col items-center justify-center">
               <img
-                src={profileUrl || fallbackImg}
+                src={profileImage || fallbackImg}
                 alt="Profile"
                 className="w-32 h-32 rounded-full object-cover border-4 border-white shadow-xl mb-6"
                 onError={(e) => {

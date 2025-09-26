@@ -6,6 +6,7 @@ import { toast } from 'react-toastify';
 
 const MyFullProfile = () => {
     const selector = useSelector((store) => store.userReducer);
+    console.log(selector);
     const [myConnections, setMyConnections] = useState([]);
     const [loading, setLoading] = useState(true);
     const [modalOpen, setModalOpen] = useState(false);
@@ -114,12 +115,14 @@ const MyFullProfile = () => {
         }
     };
 
+    console.log(postsToShow)
+
     return (
         <div className="max-w-3xl mx-auto py-10 px-4 ">
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-8 mb-8">
                 <img
                     className="h-36 w-36 sm:h-48 sm:w-48 rounded-full object-cover border-4 border-purple-300 shadow-lg"
-                    src={selector?.profileUrl || `https://ui-avatars.com/api/?name=${selector?.firstName || "U"}`}
+                    src={selector?.profileImage || `https://ui-avatars.com/api/?name=${selector?.firstName || "U"}`}
                     alt="Profile"
                 />
                 <div className="flex-1 flex flex-col gap-2">
@@ -296,7 +299,7 @@ const MyFullProfile = () => {
                                     {myConnections.map((conn, idx) => (
                                         <li key={conn._id || idx} className="flex items-center gap-3 p-2 rounded hover:bg-purple-50">
                                             <img
-                                                src={conn.profileUrl || `https://ui-avatars.com/api/?name=${conn.firstName || "U"}`}
+                                                src={conn.profileImage || `https://ui-avatars.com/api/?name=${conn.firstName || "U"}`}
                                                 alt={conn.firstName}
                                                 className="w-8 h-8 rounded-full object-cover border"
                                             />
@@ -330,7 +333,7 @@ const MyFullProfile = () => {
                         <div className="w-full sm:w-80 flex flex-col p-4 gap-4">
                             <div className="flex items-center gap-3">
                                 <img
-                                    src={selector?.profileUrl || `https://ui-avatars.com/api/?name=${selector?.firstName || "U"}`}
+                                    src={selector?.profileImage || `https://ui-avatars.com/api/?name=${selector?.firstName || "U"}`}
                                     alt="Profile"
                                     className="w-10 h-10 rounded-full object-cover border"
                                 />

@@ -1,8 +1,9 @@
 import axios from 'axios'
-import React, { useEffect, useState } from 'react'
-import { useSelector } from 'react-redux';
+import React, { useEffect, useMemo, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify';
+import { setTimeline } from '../redux/timelineSlice';
 
 const TimeLine = () => {
     const [getData, setGetData] = useState();
@@ -18,7 +19,9 @@ const TimeLine = () => {
     const [modalUser, setModalUser] = useState(null);
 
     const navigate = useNavigate();
+    const dispatch = useDispatch();
     const selector = useSelector((store) => store.userReducer)
+    const timelineState = useSelector((s) => s.timeline)
     console.log(selector)
 
     // Fetch current user id from backend (or from localStorage if available)
@@ -38,12 +41,12 @@ const TimeLine = () => {
         const fetchTimeline = async () => {
             try {
                 const response = await axios.get('https://insta-backend-k0i9.onrender.com/timeline', { withCredentials: true })
-                // Reverse the posts array for each user so newest posts come first
                 const reversedData = (response.data.data || []).map(user => ({
                     ...user,
                     posts: user.posts ? [...user.posts].reverse() : []
                 }));
                 setGetData(reversedData)
+                dispatch(setTimeline(reversedData))
                 toast.success("The newly added post will appear first !", {
                     autoClose: 2000,
                     position: 'bottom-right'
@@ -55,6 +58,11 @@ const TimeLine = () => {
                     position: 'bottom-right'
                 });
             }
+        }
+        if (timelineState.loaded && timelineState.items) {
+            setGetData(timelineState.items)
+            setLoading(false)
+            return
         }
         fetchTimeline();
     }, [])
@@ -72,12 +80,12 @@ const TimeLine = () => {
             await axios.post(`https://insta-backend-k0i9.onrender.com/like/${postId}/${userId}`, {}, { withCredentials: true });
             // Refresh timeline to update like status
             const response = await axios.get('https://insta-backend-k0i9.onrender.com/timeline', { withCredentials: true });
-            // Reverse the posts array for each user so newest posts come first
             const reversedData = (response.data.data || []).map(user => ({
                 ...user,
                 posts: user.posts ? [...user.posts].reverse() : []
             }));
             setGetData(reversedData);
+            dispatch(setFeed(reversedData));
         } catch (error) {
             setErrors(error.response?.data?.message || "Error liking post");
             toast.error(error.response?.data?.message || "Error liking post", {
@@ -95,19 +103,7 @@ const TimeLine = () => {
         return post.likes.includes(currentUserId);
     };
 
-    useEffect(() => {
-        const fetchConnections = async () => {
-            try {
-                const connections = await axios.get(`https://insta-backend-k0i9.onrender.com/requests/connections`, { withCredentials: true });
-                setMyConnections(connections.data.data || []);
-            } catch (error) {
-                setMyConnections([]);
-            } finally {
-                setLoading(false);
-            }
-        };
-        fetchConnections();
-    }, []);
+    
 
     const handleComment = async (postId, userId) => {
         try {
@@ -123,6 +119,7 @@ const TimeLine = () => {
                     posts: user.posts ? [...user.posts].reverse() : []
                 }));
                 setGetData(reversedData);
+                dispatch(setFeed(reversedData));
                 toast.success("Timeline updated!", {
                     autoClose: 2000,
                     position: 'bottom-right'
@@ -138,10 +135,11 @@ const TimeLine = () => {
         }
     };
 
-    setTimeout(() => {
-        setErrors(null)
-        console.log(errors)
-    }, 2000)
+    useEffect(() => {
+        if (!errors) return;
+        const t = setTimeout(() => setErrors(null), 2000);
+        return () => clearTimeout(t);
+    }, [errors])
 
     // Open modal to show all comments for a post
     const handleOpenCommentsModal = (post, user) => {
@@ -161,55 +159,7 @@ const TimeLine = () => {
 
     return (
         <div className="flex min-h-screen bg-gradient-to-br from-indigo-50 via-white to-cyan-50">
-            <aside className="hidden md:flex flex-col w-80 min-w-[280px] max-w-sm bg-white/90 backdrop-blur-sm border-r border-indigo-100 shadow-xl py-8 px-6 sticky top-0 h-screen overflow-y-auto">
-                <div className="text-center mb-8">
-                    <h3 className="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-2">
-                        My Connections
-                    </h3>
-                    <p className="text-gray-600 text-sm">Your developer network</p>
-                </div>
-                
-                {loading ? (
-                    <div className="flex flex-col items-center py-12">
-                        <div className="w-12 h-12 border-4 border-indigo-400 border-t-transparent rounded-full animate-spin mb-4"></div>
-                        <p className="text-indigo-600 font-medium">Loading connections...</p>
-                    </div>
-                ) : myConnections.length === 0 ? (
-                    <div className="text-center py-12">
-                        <div className="text-4xl mb-4">👥</div>
-                        <h4 className="text-lg font-semibold text-gray-800 mb-2">No Connections Yet</h4>
-                        <p className="text-gray-500 text-sm">Start connecting with other developers!</p>
-                    </div>
-                ) : (
-                    <ul className="flex flex-col gap-4">
-                        {myConnections.map((res) => (
-                            <li
-                                key={res._id}
-                                className="flex items-center gap-4 p-4 rounded-2xl hover:bg-indigo-50 transition-all duration-200 cursor-pointer group border border-transparent hover:border-indigo-200 hover:shadow-md"
-                                onClick={() => navigate('/connections-profile', { state: { res } })}
-                            >
-                                <div className="relative">
-                                    <img
-                                        className="h-12 w-12 rounded-full object-cover border-2 border-indigo-200 shadow-lg group-hover:border-indigo-400 transition-colors"
-                                        src={res.profileUrl || `https://ui-avatars.com/api/?name=${res.firstName || "U"}`}
-                                        alt={res.firstName}
-                                    />
-                                    <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-2 border-white rounded-full"></div>
-                                </div>
-                                <div className="flex-1 min-w-0">
-                                    <p className="font-semibold text-gray-800 group-hover:text-indigo-600 transition-colors">
-                                        {res.firstName} {res.secondName}
-                                    </p>
-                                    <p className="text-xs text-gray-500 truncate">
-                                        {res.about ? res.about.slice(0, 30) + "..." : "No bio available"}
-                                    </p>
-                                </div>
-                            </li>
-                        ))}
-                    </ul>
-                )}
-            </aside>
-
+          
             <main className="flex-1 flex flex-col items-center py-10 px-4 bg-gradient-to-br from-indigo-50/30 via-white to-cyan-50/30">
                 <div className="w-full max-w-2xl">
                     <div className="text-center mb-12">
@@ -248,7 +198,7 @@ const TimeLine = () => {
                                                 <div className="flex items-center px-6 py-4 bg-gradient-to-r from-indigo-50 to-purple-50">
                                                     <img
                                                         className="h-12 w-12 rounded-full object-cover border-2 border-indigo-200 shadow-lg"
-                                                        src={res?.profileUrl || `https://ui-avatars.com/api/?name=${res?.firstName || "U"}`}
+                                                        src={res?.profileImage || `https://ui-avatars.com/api/?name=${res?.firstName || "U"}`}
                                                         alt="profile"
                                                     />
                                                     <div className="ml-4 flex flex-col">

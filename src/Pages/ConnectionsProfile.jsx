@@ -30,7 +30,7 @@ const ConnectionsProfile = () => {
         <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-purple-400 shadow-lg mb-6">
           <img
             src={
-              res.profileUrl ||
+              res.profileImage ||
               'https://ui-avatars.com/api/?name=' + (res.firstName || 'U')
             }
             alt={res.firstName}
@@ -163,7 +163,7 @@ const ConnectionsProfile = () => {
               <div className="flex items-center gap-3">
                 <img
                   src={
-                    res.profileUrl ||
+                    res.profileImage ||
                     'https://ui-avatars.com/api/?name=' + (res.firstName || 'U')
                   }
                   alt={res.firstName}

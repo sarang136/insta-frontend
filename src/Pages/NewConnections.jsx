@@ -106,7 +106,7 @@ const NewConnections = () => {
                                 >
                                     <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-indigo-200 shadow-lg mb-4 group-hover:border-indigo-400 transition-colors">
                                         <img
-                                            src={user?.profileUrl || "https://ui-avatars.com/api/?name=" + (user?.firstName || "U")}
+                                            src={user?.profileImage || "https://ui-avatars.com/api/?name=" + (user?.firstName || "U")}
                                             alt={user?.firstName}
                                             className="object-cover w-full h-full group-hover:scale-110 transition-transform duration-300"
                                         />
@@ -188,7 +188,7 @@ const NewConnections = () => {
                             <div className="flex items-center gap-4 mb-8">
                                 <div className="w-16 h-16 rounded-full overflow-hidden border-4 border-indigo-200 shadow-lg">
                                     <img
-                                        src={modal.conn?.fromUserId?.profileUrl || "https://ui-avatars.com/api/?name=" + (modal.conn?.fromUserId?.firstName || "U")}
+                                        src={modal.conn?.fromUserId?.profileImage || "https://ui-avatars.com/api/?name=" + (modal.conn?.fromUserId?.firstName || "U")}
                                         alt={modal.conn?.fromUserId?.firstName}
                                         className="object-cover w-full h-full"
                                     />

@@ -33,9 +33,8 @@ function App() {
       console.log(response)
       dispatch(getUser(response.data))
     } catch (error) {
-      if (error.status != 200) {
-        navigate('/')
-      }
+      const status = error?.response?.status;
+      if (status && status !== 200) navigate('/');
     }
   }
 

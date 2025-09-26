@@ -1,8 +1,12 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { setDiscover } from "../redux/discoverSlice";
 
 const Core = () => {
+  const dispatch = useDispatch();
+  const discoverState = useSelector((s) => s.discover);
   const [allData, setAllData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [modalData, setModalData] = useState(null); // { type: "interested" | "ignored", profile: {...} }
@@ -18,6 +22,7 @@ const Core = () => {
         withCredentials: true,
       });
       setAllData(feedData.data);
+      dispatch(setDiscover(feedData.data));
     } catch (error) {
       console.error("Error fetching feed:", error);
     } finally {
@@ -26,9 +31,13 @@ const Core = () => {
   };
 
   useEffect(() => {
+    if (discoverState.loaded && discoverState.items) {
+      setAllData(discoverState.items);
+      setLoading(false);
+      return;
+    }
     handleFeedFetch();
   }, []);
-
   // Confirm action from modal
   const handleConfirm = async () => {
     try {
@@ -91,7 +100,7 @@ const Core = () => {
                   }
                 >
                   <img
-                    src={profile.profileUrl}
+                    src={profile.profileImage}
                     alt={`${profile.firstName} ${profile.secondName}`}
                     className="object-cover w-full h-full group-hover:scale-110 transition-transform duration-300"
                   />
@@ -144,7 +153,7 @@ const Core = () => {
               <div className="flex flex-col items-center">
                 <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-indigo-200 mb-6 shadow-lg">
                   <img
-                    src={modalData.profile?.profileUrl}
+                    src={modalData.profile?.profileImage}
                     alt={modalData.profile?.firstName}
                     className="object-cover w-full h-full"
                   />

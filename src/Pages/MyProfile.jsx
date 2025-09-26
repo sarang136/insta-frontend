@@ -35,7 +35,7 @@ function MyProfile() {
           <div className="text-center">
             <div className="w-32 h-32 rounded-full overflow-hidden shadow-xl mb-6 border-4 border-indigo-200 mx-auto">
               <img
-                src={myData.profileUrl}
+                src={myData.profileImage}
                 alt={`${myData.firstName} profile`}
                 className="object-cover w-full h-full"
               />

@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 const UpdateProfile = () => {
-  const [profileUrl, setProfileUrl] = useState("");
+  const [profileImage, setprofileImage] = useState("");
   const [age, setAge] = useState("");
   const [skills, setSkills] = useState([]);
   const [about, setAbout] = useState("");
@@ -26,7 +26,7 @@ const UpdateProfile = () => {
         withCredentials: true,
       });
       setMyData(response?.data);
-      setProfileUrl(response?.data?.profileUrl || "");
+      setprofileImage(response?.data?.profileImage || "");
       setAge(response?.data?.age || "");
       setSkills(response?.data?.skills || []);
       setAbout(response?.data?.about || "");
@@ -54,7 +54,7 @@ const UpdateProfile = () => {
       await axios.patch(
         `https://insta-backend-k0i9.onrender.com/updatemy-profile/${myData._id}`,
         {
-          profileUrl,
+          profileImage,
           age,
           skills,
           about,
@@ -98,8 +98,8 @@ const UpdateProfile = () => {
               <InputField
                 label="Profile Picture URL"
                 type="url"
-                value={profileUrl}
-                onChange={setProfileUrl}
+                value={profileImage}
+                onChange={setprofileImage}
                 placeholder="https://example.com/your-photo.jpg"
               />
 
