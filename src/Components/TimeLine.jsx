@@ -87,11 +87,12 @@ const TimeLine = () => {
             setGetData(reversedData);
             dispatch(setFeed(reversedData));
         } catch (error) {
-            setErrors(error.response?.data?.message || "Error liking post");
-            toast.error(error.response?.data?.message || "Error liking post", {
-                autoClose: 2000,
-                position: 'bottom-right'
-            });
+            // setErrors(error.response?.data?.message || "Error liking post");
+            // toast.error(error.response?.data?.message || "Error liking post", {
+            //     autoClose: 2000,
+            //     position: 'bottom-right'
+            // });
+            console.log(error)
         } finally {
             setLikeLoading(null);
         }

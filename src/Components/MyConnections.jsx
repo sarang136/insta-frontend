@@ -1,10 +1,11 @@
 import axios from 'axios'
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useNavigate } from 'react-router-dom';
 import { FaArrowRight } from 'react-icons/fa'
 import ChatModal from './ChatModal'
 import { setConnections } from '../redux/connectionsSlice'
+
 
 const MyConnections = () => {
     const dispatch = useDispatch();
@@ -16,7 +17,7 @@ const MyConnections = () => {
     const [filteredUsers, setFilteredUsers] = useState([]);
     const [unreadByPeer, setUnreadByPeer] = useState({});
 
-    const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:3000'
+    const API_BASE = import.meta.env.VITE_API_BASE
 
     const selector = useSelector((store) => store.userReducer);
 
@@ -25,7 +26,6 @@ const MyConnections = () => {
         const fetchConnections = async () => {
             try {
                 const connections = await axios.get(`${API_BASE}/requests/connections`, { withCredentials: true });
-                console.log(connections)
                 // Defensive: ensure we always get an array
                 let list = [];
                 if (Array.isArray(connections.data?.data)) {
@@ -35,7 +35,7 @@ const MyConnections = () => {
                 } else {
                     list = [];
                 }
-                setMyConnections(list?.data);
+                setMyConnections(list);
                 dispatch(setConnections(list))
             } catch (error) {
                 setMyConnections([]);

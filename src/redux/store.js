@@ -10,6 +10,7 @@ const store = configureStore({
         discover: discoverReducer,
         timeline: timelineReducer,
         connections: connectionsReducer,
+        converstations : connectionsReducer
     }
 })
 

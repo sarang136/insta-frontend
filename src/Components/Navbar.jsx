@@ -43,8 +43,11 @@ const Navbar = () => {
     const [readMap, setReadMap] = useState({}); // Track which notifications have been read locally
     const [openChatList, setOpenChatList] = useState(false);
     const [chatPeer, setChatPeer] = useState(null);
+    const [getMsgCount, setGetMsgCount] = useState();
 
     // Fetch notifications and comments
+
+
     useEffect(() => {
         const handleNotifications = async () => {
             try {
@@ -65,7 +68,17 @@ const Navbar = () => {
             }
         }
         handleCommentNotifications();
+
+
+        const getMessageCount = async () => {
+            const resp = await axios.get(`https://insta-backend-k0i9.onrender.com/conversations`, { withCredentials: true })
+            // console.log();
+            setGetMsgCount(resp?.data?.data);
+        }
+        getMessageCount();
     }, []);
+
+    // console.log(getMsgCount)
 
     const GetCount = async () => {
         const getCountOfNoti = await axios.get('https://insta-backend-k0i9.onrender.com/get-like-notifications', { withCredentials: true })
@@ -108,30 +121,25 @@ const Navbar = () => {
         navigate('/');
     };
 
-    // --- REWRITE handlePost to send FormData with key "url" ---
     const handlePost = async () => {
         setLoading(true);
         setError('');
         setSuccess('');
         try {
-            // If url is a File object, send as FormData, else send as JSON
             let dataToSend;
             let config = { withCredentials: true };
             if (url && typeof url === 'object' && url instanceof File) {
-                // If url is a File, use FormData
                 dataToSend = new FormData();
-                dataToSend.append('url', url); // key "url" as file
+                dataToSend.append('url', url);
                 dataToSend.append('caption', caption);
-                // Set content-type to multipart/form-data automatically by browser
             } else {
-                // url is a string (URL), send as JSON
                 dataToSend = { url, caption };
             }
             await axios.post(
-                `http://localhost:3000/post-image/${selector._id}`,
+                `https://insta-backend-k0i9.onrender.com/post-image/${selector._id}`,
                 dataToSend,
                 // config,
-                {withCredentials: true}
+                { withCredentials: true }
             );
             setSuccess('Image posted successfully!');
             setUrl('');
@@ -191,7 +199,7 @@ const Navbar = () => {
                             >
                                 FellowDevs
                             </button>
-                            
+
                             <div className="hidden md:flex items-center gap-6">
                                 <div className="relative">
                                     <button
@@ -200,7 +208,7 @@ const Navbar = () => {
                                     >
                                         New Connections
                                     </button>
-                                   
+
                                 </div>
 
                                 <button
@@ -249,12 +257,12 @@ const Navbar = () => {
                                 >
                                     <FaPaperPlane size={18} />
                                 </button>
-                                
+
                                 <span className="hidden lg:block text-gray-700 font-medium">
                                     Welcome, <span className="text-indigo-600 font-semibold">{selector?.firstName}</span>
                                 </span>
-                                
-                                <div 
+
+                                <div
                                     className="w-12 h-12 rounded-full overflow-hidden border-2 border-indigo-200 shadow-lg cursor-pointer transition-all duration-200 hover:scale-105 hover:border-indigo-400"
                                     onClick={handleProfileClick}
                                 >
@@ -285,7 +293,7 @@ const Navbar = () => {
                 <div className="flex flex-col h-full bg-white/95 backdrop-blur-sm">
                     <div className="flex items-center justify-between px-6 py-6 border-b border-gray-200 bg-gradient-to-r from-indigo-50 to-purple-50">
                         <div className="flex items-center gap-4">
-                            <div 
+                            <div
                                 className="w-16 h-16 rounded-full overflow-hidden border-4 border-indigo-200 shadow-lg cursor-pointer hover:border-indigo-400 transition-colors"
                                 onClick={() => navigate('/my-pf')}
                             >
@@ -308,7 +316,7 @@ const Navbar = () => {
                             &times;
                         </button>
                     </div>
-                    
+
                     <div className="flex-1 px-6 py-6 flex flex-col gap-6">
                         <div>
                             <div className="font-semibold text-gray-700 mb-3 text-lg">Skills</div>
@@ -327,7 +335,7 @@ const Navbar = () => {
                                 )}
                             </div>
                         </div>
-                        
+
                         <div className="space-y-3 text-sm text-gray-600">
                             <div className="flex items-center gap-3">
                                 <span className="font-semibold text-gray-700">Gender:</span>
@@ -354,12 +362,12 @@ const Navbar = () => {
                                 </span>
                             </div>
                         </div>
-                        
+
                         <div className="mt-auto text-xs text-gray-400 bg-gray-50 p-3 rounded-xl">
                             Joined: {selector?.createdAt ? new Date(selector.createdAt).toLocaleDateString() : ''}
                         </div>
                     </div>
-                    
+
                     <div className="px-6 py-4 border-t border-gray-200 flex flex-col gap-3 bg-gradient-to-r from-indigo-50 to-purple-50">
                         <button
                             className="w-full py-3 px-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold rounded-xl hover:from-indigo-700 hover:to-purple-700 transition-all duration-200 transform hover:scale-105"
@@ -419,11 +427,11 @@ const Navbar = () => {
                             >
                                 &times;
                             </button>
-                            
+
                             <h2 className="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent text-center">
                                 Create New Post
                             </h2>
-                            
+
                             <div className="space-y-4">
                                 <div>
                                     <label className="block text-sm font-medium text-gray-700 mb-2">Image URL</label>
@@ -442,7 +450,7 @@ const Navbar = () => {
                                         disabled={loading}
                                     />
                                 </div>
-                                
+
                                 <div>
                                     <label className="block text-sm font-medium text-gray-700 mb-2">Caption</label>
                                     <textarea
@@ -454,7 +462,7 @@ const Navbar = () => {
                                     />
                                 </div>
                             </div>
-                            
+
                             {url && typeof url === 'object' && url instanceof File && (
                                 <div className="flex justify-center">
                                     <img
@@ -475,7 +483,7 @@ const Navbar = () => {
                                     />
                                 </div>
                             )}
-                            
+
                             {error && (
                                 <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm text-center">
                                     {error}
@@ -486,7 +494,7 @@ const Navbar = () => {
                                     {success}
                                 </div>
                             )}
-                            
+
                             <div className="flex gap-4">
                                 <button
                                     className="flex-1 py-3 px-6 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold hover:from-indigo-700 hover:to-purple-700 transition-all duration-200 transform hover:scale-105 disabled:opacity-60 disabled:transform-none"
@@ -529,32 +537,30 @@ const Navbar = () => {
                         >
                             &times;
                         </button>
-                        
+
                         <div className="p-6 border-b border-gray-200">
                             <h2 className="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent flex items-center gap-3">
-                                <FaBell className="text-indigo-500" /> 
+                                <FaBell className="text-indigo-500" />
                                 Notifications
                             </h2>
                         </div>
-                        
+
                         <div className="max-h-80 overflow-y-auto p-6">
                             {getNotifications && getNotifications.length > 0 ? (
                                 <div className="space-y-4">
                                     {getNotifications.map((notification, index) => (
                                         <div
                                             key={index}
-                                            className={`p-4 rounded-xl border transition-all duration-200 ${
-                                                notification?.isRead || readMap[notification._id]
+                                            className={`p-4 rounded-xl border transition-all duration-200 ${notification?.isRead || readMap[notification._id]
                                                     ? 'bg-gray-50 border-gray-200'
                                                     : 'bg-indigo-50 border-indigo-200 shadow-sm'
-                                            }`}
+                                                }`}
                                         >
                                             <div className="flex items-start gap-3">
-                                                <div className={`w-2 h-2 rounded-full mt-2 ${
-                                                    notification?.isRead || readMap[notification._id]
+                                                <div className={`w-2 h-2 rounded-full mt-2 ${notification?.isRead || readMap[notification._id]
                                                         ? 'bg-gray-400'
                                                         : 'bg-indigo-500'
-                                                }`}></div>
+                                                    }`}></div>
                                                 <div className="flex-1">
                                                     <p className="text-gray-800 text-sm leading-relaxed">
                                                         {notification?.message}
